@@ -22058,6 +22058,7 @@ help() {
      --mode <serial|parallel>      Mass testing to be done serial (default) or parallel (--parallel is shortcut for the latter)
      --warnings <batch|off>        "batch" doesn't continue when a testing error is encountered, off continues and skips warnings
      --socket-timeout <seconds>    useful to avoid hangers. Max <seconds> to wait for the TCP connect to get ACKed
+                                   Costs one additional TCP connect per socket connect (alias: --connect-timeout)
      --openssl-timeout <seconds>   useful to avoid hangers. Max <seconds> to wait before openssl connect will be terminated
 
 single check as <options>  ("$PROG_NAME URI" does everything except -E and -g):
