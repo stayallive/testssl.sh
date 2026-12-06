@@ -12621,10 +12621,19 @@ is_tcp_port_open() {
      local port=$2
      local hms=$3
      local elapsed=0
+     local -i i
 
      # vars need to be validated here, which happened in validate*()
      eval "exec ${fd}<>/dev/tcp/${host}/${port}" 2>/dev/null &
      local pid=$!
+
+     # Most connects succeed within a few ms. Thus we poll every 10ms during the first 100ms,
+     # otherwise every connect would take at least 100ms
+     for (( i=0; i < 10; i++ )); do
+          kill -0 "$pid" 2>/dev/null || break
+          sleep 0.01
+     done
+     [[ $i -eq 10 ]] && elapsed=1
 
      while kill -0 "$pid" 2>/dev/null; do
           if (( elapsed >= $hms )); then
